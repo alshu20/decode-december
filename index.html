@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ff3d9e" />
+  <title>Decode December — A Festive Brain Sprint</title>
+  <style>
+    :root { --ink:#111111; --paper:#fff9ed; --pink:#ff3d9e; --blue:#4a50f5; --yellow:#ffe44e; --grey:#e8e1d5; --line:3px solid var(--ink); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink); background-color:var(--paper); background-image:radial-gradient(rgba(17,17,17,.14) .8px,transparent .8px); background-size:5px 5px; font-family:Arial,Helvetica,sans-serif; }
+    button,input { font:inherit; }
+    button { color:inherit; cursor:pointer; }
+    .masthead { display:flex; justify-content:space-between; gap:20px; align-items:center; padding:10px max(18px,calc((100vw - 1150px)/2)); border-bottom:var(--line); background:var(--yellow); font-size:11px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; }
+    .masthead span:last-child { text-align:right; }
+    main { width:min(100%,1040px); margin:0 auto; padding:clamp(22px,5vw,56px) 18px 62px; }
+    .screen { display:none; } .screen.active { display:block; animation:up .3s ease-out; }
+    @keyframes up { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+    .kicker { display:inline-block; margin:0 0 10px; padding:6px 9px; border:var(--line); background:var(--pink); font:900 11px/1 Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+    h1,h2,p { margin-top:0; } h1,h2 { font-family:Impact,Haettenschweiler,'Arial Narrow Bold',sans-serif; font-weight:900; line-height:.82; letter-spacing:-.045em; text-transform:uppercase; }
+    h1 { max-width:770px; margin-bottom:19px; font-size:clamp(67px,12vw,146px); } h2 { font-size:clamp(43px,7vw,76px); margin-bottom:12px; }
+    .intro-grid { display:grid; grid-template-columns:1.25fr .75fr; gap:30px; align-items:end; }
+    .intro-copy { max-width:510px; font:700 clamp(18px,2.2vw,25px)/1.12 Arial,sans-serif; }
+    .stamp { display:grid; aspect-ratio:1; place-items:center; padding:22px; text-align:center; border:var(--line); border-radius:50%; background:var(--pink); color:var(--ink); box-shadow:8px 8px 0 var(--ink); font:900 clamp(18px,2.7vw,30px)/.9 Impact,Arial,sans-serif; text-transform:uppercase; transform:rotate(9deg); }
+    .rules { display:grid; grid-template-columns:repeat(3,1fr); margin:48px 0 29px; border-top:var(--line); border-left:var(--line); }
+    .rule { min-height:122px; padding:16px; border-right:var(--line); border-bottom:var(--line); background:var(--paper); }
+    .rule:nth-child(2) { background:var(--blue); color:#fff; } .rule:nth-child(3) { background:var(--pink); }
+    .rule b { display:block; margin-bottom:20px; font:900 12px Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; } .rule span { font-size:15px; font-weight:700; line-height:1.12; }
+    .button { display:inline-flex; justify-content:center; align-items:center; min-height:53px; padding:12px 20px; border:var(--line); background:var(--pink); box-shadow:5px 5px 0 var(--ink); font-weight:900; text-transform:uppercase; letter-spacing:.025em; transition:.14s; }
+    .button:hover { transform:translate(3px,3px); box-shadow:2px 2px 0 var(--ink); } .button.blue { background:var(--blue); color:#fff; } .button.yellow { background:var(--yellow); } .button.white { background:var(--paper); }
+    .gamebar { display:flex; justify-content:space-between; gap:10px; margin-bottom:18px; } .stat { flex:1; padding:11px 13px; border:var(--line); background:var(--paper); font-weight:900; text-transform:uppercase; } .stat:last-child { background:var(--pink); text-align:right; } .stat strong { font:900 24px Impact,Arial,sans-serif; letter-spacing:.02em; }
+    .progress { height:15px; margin-bottom:22px; overflow:hidden; border:var(--line); background:var(--paper); } .progress > div { width:100%; height:100%; background:var(--blue); transition:width .25s linear; }
+    .puzzle-card { min-height:410px; display:grid; grid-template-rows:auto 1fr; border:var(--line); background:var(--paper); box-shadow:9px 9px 0 var(--ink); } .puzzle-top { display:flex; justify-content:space-between; padding:10px 14px; border-bottom:var(--line); background:var(--yellow); font:900 11px Arial,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+    .visual { position:relative; display:flex; justify-content:center; align-items:center; min-height:315px; overflow:hidden; padding:25px; background:linear-gradient(135deg,transparent 49.5%,rgba(17,17,17,.08) 50%,transparent 50.5%); }
+    .visual-word { font:900 clamp(39px,8vw,92px)/.8 Impact,Arial,sans-serif; letter-spacing:-.045em; text-transform:uppercase; } .subword { font:900 14px Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+    .box { position:relative; width:min(52vw,300px); height:min(40vw,180px); border:6px solid var(--ink); } .outside { position:absolute; top:-18px; right:-90px; } .inside-center { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); }
+    .big-idea { font-size:clamp(80px,18vw,190px); } .fine { font-size:8px; letter-spacing:0; } .creative { display:flex; align-items:center; gap:13px; font-size:clamp(43px,8vw,100px); } .block { width:clamp(52px,9vw,105px); height:clamp(52px,9vw,105px); border:5px solid var(--ink); background:var(--pink); }
+    .line { width:min(68vw,500px); height:5px; background:var(--ink); } .dead { position:absolute; top:35%; font-size:clamp(50px,10vw,110px); } .fine-print { font-size:8px; font-weight:bold; text-transform:uppercase; letter-spacing:0; }
+    .lift { display:flex; flex-direction:column; align-items:center; gap:5px; } .arrow-up { color:var(--pink); font:900 94px/.55 Arial,sans-serif; } .target { width:220px; height:220px; border:18px solid var(--pink); border-radius:50%; outline:18px solid var(--blue); outline-offset:0; display:grid; place-items:center; background:var(--yellow); } .target .subword { font-size:18px; text-align:center; }
+    .action { display:flex; align-items:center; gap:12px; } .action .arrow { font-size:64px; color:var(--pink); } .home { position:relative; width:205px; height:145px; margin-left:50px; border:6px solid var(--ink); background:var(--yellow); } .home:before { content:''; position:absolute; width:135px; height:135px; left:28px; top:-73px; border-left:6px solid var(--ink); border-top:6px solid var(--ink); background:var(--yellow); transform:rotate(45deg); } .home span { position:absolute; z-index:2; left:-86px; top:45px; }
+    .cards { position:relative; width:280px; height:190px; } .card { position:absolute; width:205px; height:135px; padding:15px; border:5px solid var(--ink); background:var(--paper); font:900 37px/.9 Impact,Arial,sans-serif; text-transform:uppercase; } .card:nth-child(1){left:14px;top:35px;transform:rotate(-10deg);background:var(--blue);color:#fff}.card:nth-child(2){left:35px;top:18px;transform:rotate(2deg);background:var(--yellow)}.card:nth-child(3){left:63px;top:3px;transform:rotate(10deg);background:var(--pink)}
+    .head-line { position:relative; width:min(68vw,480px); height:180px; } .head-line .visual-word { position:absolute; top:10px; left:50%; transform:translateX(-50%); } .head-line .line { position:absolute; bottom:30px; left:0; } .tag-line { display:flex; flex-direction:column; align-items:center; gap:19px; } .tag { padding:8px 16px; border:4px solid var(--ink); background:var(--pink); font:900 46px Impact,Arial,sans-serif; }
+    .mouth { position:relative; width:240px; height:115px; border:6px solid var(--ink); border-radius:50%; background:var(--pink); display:grid; place-items:center; } .mouth:after { content:''; position:absolute; width:182px; height:44px; border:5px solid var(--ink); border-radius:50%; background:var(--paper); } .mouth .subword { z-index:1; font-size:22px; } .king { display:grid; place-items:center; width:170px; height:190px; border:6px solid var(--ink); background:var(--yellow); clip-path:polygon(0 100%,10% 40%,26% 65%,38% 10%,50% 63%,62% 10%,74% 65%,90% 40%,100% 100%); padding-top:75px; } .king .subword { font-size:18px; }
+    .answer-zone { display:grid; grid-template-columns:1fr auto; gap:10px; margin-top:25px; } .answer { min-width:0; border:var(--line); background:var(--paper); padding:15px; font-weight:700; outline:none; } .answer:focus { background:#fff; box-shadow:inset 0 0 0 3px var(--pink); } .message { min-height:26px; margin:10px 0 0; font-weight:900; } .message.good { color:#147839; } .message.bad { color:#cb135b; }
+    .hint { margin-top:14px; padding:0; border:0; background:transparent; border-bottom:2px solid var(--ink); font-weight:900; text-transform:uppercase; font-size:11px; letter-spacing:.08em; } .hint:hover { color:var(--pink); }
+    .result { max-width:670px; margin:auto; } .score-card { position:relative; overflow:hidden; padding:clamp(23px,5vw,48px); border:var(--line); background:var(--pink); box-shadow:10px 10px 0 var(--ink); text-align:center; } .score-card:before,.score-card:after { content:'✦'; position:absolute; color:var(--yellow); font-size:100px; } .score-card:before{left:-17px;top:12px}.score-card:after{right:-17px;bottom:-12px} .score-number { margin:16px 0 0; font:900 clamp(100px,20vw,190px)/.8 Impact,Arial,sans-serif; letter-spacing:-.07em; } .result-copy { max-width:430px; margin:21px auto; font-weight:700; font-size:18px; } .result-stats { display:grid; grid-template-columns:repeat(3,1fr); border:var(--line); border-top:0; background:var(--paper); } .result-stat { padding:14px 8px; border-right:var(--line); font-weight:900; text-transform:uppercase; font-size:11px; } .result-stat:last-child{border:0}.result-stat b{display:block;margin-top:5px;font-size:25px;font-family:Impact,Arial,sans-serif}.result-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:29px}.best{margin:20px 0 0;text-align:center;font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.07em}
+    @media(max-width:620px){.masthead{font-size:9px}.intro-grid{grid-template-columns:1fr}.stamp{display:none}.rules{grid-template-columns:1fr}.rule{min-height:85px}.gamebar{flex-wrap:wrap}.stat{min-width:30%}.puzzle-card{min-height:390px}.visual{min-height:280px}.answer-zone{grid-template-columns:1fr}.answer-zone .button{width:100%}.result-stats{grid-template-columns:repeat(3,1fr)} }
+  </style>
+</head>
+<body>
+  <header class="masthead"><span>The Holiday Creative Advertising Dingbat Challenge</span><span>Issue 01 • 1980s edition</span></header>
+  <main>
+    <section class="screen active" id="welcome">
+      <div class="intro-grid"><div><p class="kicker">A festive brain sprint</p><h1>Decode<br>December.</h1><p class="intro-copy">Advertising phrases have escaped the brief. Decode the visual clues before the clock runs out.</p></div><div class="stamp">60<br>Seconds<br>of<br>Bragging<br>Rights</div></div>
+      <div class="rules"><div class="rule"><b>01 / Look</b><span>Read the visual clue.</span></div><div class="rule"><b>02 / Decode</b><span>Type the phrase it means.</span></div><div class="rule"><b>03 / Sprint</b><span>Build a score worth sharing.</span></div></div>
+      <button class="button blue" id="start">Start the sprint →</button>
+    </section>
+
+    <section class="screen" id="game">
+      <div class="gamebar"><div class="stat">Score<br><strong id="score">0000</strong></div><div class="stat">Streak<br><strong id="streak">0</strong></div><div class="stat">Time<br><strong id="time">60</strong></div></div>
+      <div class="progress"><div id="progress-fill"></div></div>
+      <article class="puzzle-card"><div class="puzzle-top"><span id="puzzle-count">Clue 01</span><span>Decode this phrase</span></div><div class="visual" id="visual"></div></article>
+      <form id="answer-form" class="answer-zone"><input autocomplete="off" class="answer" id="answer" placeholder="Type your answer here…" aria-label="Your answer" /><button class="button yellow" type="submit">Decode →</button></form>
+      <p class="message" id="message" aria-live="polite"></p><button class="hint" id="hint">Need a hint? (-50 points)</button>
+    </section>
+
+    <section class="screen" id="results"><div class="result"><p class="kicker">Sprint complete</p><div class="score-card"><p class="kicker">Your score</p><div class="score-number" id="final-score">0000</div><p class="result-copy" id="result-copy"></p></div><div class="result-stats"><div class="result-stat">Solved<b id="solved">0</b></div><div class="result-stat">Best streak<b id="best-streak">0</b></div><div class="result-stat">Personal best<b id="personal-best">0</b></div></div><div class="result-actions"><button class="button blue" id="share">Share your score</button><button class="button white" id="again">Play again</button></div><p class="best">The Holiday Creative Advertising Dingbat Challenge</p></div></section>
+  </main>
+  <script>
+    const puzzles = [
+      {answer:['think outside the box'], hint:'The word THINK is not where it should be.', visual:`<div class="box"><span class="visual-word outside">THINK</span></div>`},
+      {answer:['big idea'], hint:'The answer is written very loudly.', visual:`<span class="visual-word big-idea">IDEA</span>`},
+      {answer:['creative block'], hint:'Something is blocking the word CREATIVE.', visual:`<div class="creative">CREA<span class="block"></span>TIVE</div>`},
+      {answer:['deadline'], hint:'Put DEAD and LINE together.', visual:`<span class="visual-word dead">DEAD</span><div class="line"></div>`},
+      {answer:['fine print'], hint:'Look very closely at the word PRINT.', visual:`<span class="visual-word fine">PRINT</span>`},
+      {answer:['brand lift'], hint:'The brand is going upward.', visual:`<div class="lift"><span class="arrow-up">↑</span><span class="visual-word">BRAND</span></div>`},
+      {answer:['target audience'], hint:'The audience is in the middle of a target.', visual:`<div class="target"><span class="subword">AUDIENCE</span></div>`},
+      {answer:['call to action'], hint:'There is a call, then an arrow, then action.', visual:`<div class="action"><span class="visual-word">CALL</span><span class="arrow">→</span><span class="visual-word">ACTION</span></div>`},
+      {answer:['out of home','out-of-home'], hint:'OUT is sitting away from HOME.', visual:`<div class="home"><span class="visual-word">OUT</span></div>`},
+      {answer:['pitch deck'], hint:'PITCH appears on a deck of cards.', visual:`<div class="cards"><div class="card">PITCH</div><div class="card">PITCH</div><div class="card">PITCH</div></div>`},
+      {answer:['headline'], hint:'HEAD is above a line.', visual:`<div class="head-line"><span class="visual-word">HEAD</span><div class="line"></div></div>`},
+      {answer:['tagline','tag line'], hint:'TAG is sitting on a line.', visual:`<div class="tag-line"><span class="tag">TAG</span><div class="line"></div></div>`},
+      {answer:['word of mouth'], hint:'The word WORD is inside a mouth.', visual:`<div class="mouth"><span class="subword">WORD</span></div>`},
+      {answer:['content is king'], hint:'CONTENT is sitting on a king.', visual:`<div class="king"><span class="subword">CONTENT</span></div>`}
+    ];
+    const $ = (id) => document.getElementById(id); let deck=[], current=0, score=0, streak=0, maxStreak=0, solved=0, seconds=60, timer=null, usedHint=false;
+    function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo({top:0,behavior:'smooth'});}
+    function shuffle(a){return [...a].sort(()=>Math.random()-.5);}
+    function clean(v){return v.toLowerCase().replace(/[^a-z0-9]/g,'');}
+    function updateStats(){ $('score').textContent=String(Math.max(0,score)).padStart(4,'0'); $('streak').textContent=streak; $('time').textContent=String(seconds).padStart(2,'0'); $('progress-fill').style.width=(seconds/60*100)+'%'; }
+    function nextPuzzle(){ if(seconds<=0) return end(); if(current>=deck.length) deck=shuffle(puzzles),current=0; usedHint=false; $('answer').value=''; $('message').textContent='';$('message').className='message'; const p=deck[current]; $('visual').innerHTML=p.visual; $('puzzle-count').textContent=`Clue ${String(solved+1).padStart(2,'0')}`; $('answer').focus(); }
+    function startGame(){deck=shuffle(puzzles);current=0;score=0;streak=0;maxStreak=0;solved=0;seconds=60;updateStats();show('game');nextPuzzle();timer=setInterval(()=>{seconds--;updateStats();if(seconds<=0)end()},1000);}
+    function check(e){e.preventDefault();const guess=clean($('answer').value);if(!guess)return;const p=deck[current];const correct=p.answer.some(a=>clean(a)===guess);if(correct){const bonus=60+seconds*2+streak*20-(usedHint?50:0);score+=Math.max(30,bonus);streak++;maxStreak=Math.max(maxStreak,streak);solved++;$('message').textContent=`Correct! +${Math.max(30,bonus)} points`; $('message').className='message good';current++;updateStats();setTimeout(nextPuzzle,460)}else{streak=0;$('message').textContent='Not quite. Try again—or use a hint.';$('message').className='message bad';updateStats();$('answer').select();}}
+    function hint(){if(usedHint||seconds<=0)return;usedHint=true;score=Math.max(0,score-50);const a=deck[current].answer[0];$('message').textContent=`Hint: ${deck[current].hint} It starts with “${a.slice(0,3)}…”`; $('message').className='message';updateStats();}
+    function end(){clearInterval(timer);timer=null;const best=Number(localStorage.getItem('decodeDecemberBest')||0);const newBest=Math.max(best,score);localStorage.setItem('decodeDecemberBest',newBest);$('final-score').textContent=String(score).padStart(4,'0');$('solved').textContent=solved;$('best-streak').textContent=maxStreak;$('personal-best').textContent=newBest;$('result-copy').textContent=score>=1500?'You are officially too quick for the brief.':'A respectable showing. The clues will be waiting for your rematch.';show('results');}
+    async function share(){const text=`I scored ${score} in Decode December — A Festive Brain Sprint. Can you beat it?`;try{if(navigator.share){await navigator.share({title:'Decode December',text,url:location.href});}else{await navigator.clipboard.writeText(text+' '+location.href);$('share').textContent='Score copied!';setTimeout(()=>$('share').textContent='Share your score',1600)}}catch(e){}}
+    $('start').onclick=startGame;$('again').onclick=startGame;$('answer-form').addEventListener('submit',check);$('hint').onclick=hint;$('share').onclick=share;
+  </script>
+</body>
+</html>
