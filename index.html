@@ -48,10 +48,10 @@
   </style>
 </head>
 <body>
-  <header class="masthead"><span>The Holiday Creative Advertising Dingbat Challenge</span><span>Issue 01 • 1980s edition</span></header>
+  <header class="masthead"><span>The Holiday Creative Advertising Dingbat Challenge</span><span></span></header>
   <main>
     <section class="screen active" id="welcome">
-      <div class="intro-grid"><div><p class="kicker">A festive brain sprint</p><h1>Decode<br>December.</h1><p class="intro-copy">Solve advertising’s most overused phrases before time runs out.</p></div><div class="stamp">60<br>Seconds<br>of<br>Bragging<br>Rights</div></div>
+      <div class="intro-grid"><div><p class="kicker">A festive brain sprint</p><h1>Rebus<br>Rumble</h1><p class="intro-copy">Solve advertising’s most overused phrases before time runs out.</p></div><div class="stamp">60<br>Seconds<br>of<br>to solve<br>as many as you can!</div></div>
       <div class="rules"><div class="rule"><b>01 / Look</b><span>Read the visual clue.</span></div><div class="rule"><b>02 / Decode</b><span>Type the phrase it means.</span></div><div class="rule"><b>03 / Sprint</b><span>- Beat the clock. Brag accordingly.</span></div></div>
       <button class="button blue" id="start">Start the sprint →</button>
     </section>
@@ -64,7 +64,7 @@
       <p class="message" id="message" aria-live="polite"></p><button class="hint" id="hint">Need a hint? (-50 points)</button>
     </section>
 
-    <section class="screen" id="results"><div class="result"><p class="kicker">Sprint complete</p><div class="score-card"><p class="kicker">You solved</p><div class="score-number" id="final-score">0000</div><p class="result-copy" id="result-copy"></p></div><div class="result-stats"><div class="result-stat">Solved<b id="solved">0</b></div><div class="result-stat">Best streak<b id="best-streak">0</b></div><div class="result-stat">Personal best<b id="personal-best">0</b></div></div><div class="result-actions"><button class="button blue" id="share">Share your score</button><button class="button white" id="again">Play again</button></div><p class="best">The Holiday Creative Advertising Dingbat Challenge</p></div></section>
+    <section class="screen" id="results"><div class="result"><p class="kicker">Sprint complete</p><div class="score-card"><p class="kicker">You solved</p><div class="score-number" id="final-score">0000</div><p class="result-copy" id="result-copy"></p></div><div class="result-stats"><div class="result-stat">Solved<b id="solved">0</b></div><div class="result-stat">Best streak<b id="best-streak">0</b></div><div class="result-stat">Personal best<b id="personal-best">0</b></div></div><div class="result-actions"><button class="button blue" id="share">Share your score</button><button class="button white" id="again">Play again</button></div><p class="best">The Holiday Creative Advertising Rebus Challenge</p></div></section>
   </main>
   <script>
     const puzzles = [
@@ -92,8 +92,8 @@
     function startGame(){deck=shuffle(puzzles);current=0;score=0;streak=0;maxStreak=0;solved=0;seconds=60;updateStats();show('game');nextPuzzle();timer=setInterval(()=>{seconds--;updateStats();if(seconds<=0)end()},1000);}
     function check(e){e.preventDefault();const guess=clean($('answer').value);if(!guess)return;const p=deck[current];const correct=p.answer.some(a=>clean(a)===guess);if(correct){const bonus=60+seconds*2+streak*20-(usedHint?50:0);score+=Math.max(30,bonus);streak++;maxStreak=Math.max(maxStreak,streak);solved++;$('message').textContent=`Correct! +${Math.max(30,bonus)} points`; $('message').className='message good';current++;updateStats();setTimeout(nextPuzzle,460)}else{streak=0;$('message').textContent='Not quite. Try again—or use a hint.';$('message').className='message bad';updateStats();$('answer').select();}}
     function hint(){if(usedHint||seconds<=0)return;usedHint=true;score=Math.max(0,score-50);const a=deck[current].answer[0];$('message').textContent=`Hint: ${deck[current].hint} It starts with “${a.slice(0,3)}…”`; $('message').className='message';updateStats();}
-    function end(){clearInterval(timer);timer=null;const best=Number(localStorage.getItem('decodeDecemberBest')||0);const newBest=Math.max(best,solved);localStorage.setItem('decodeDecemberBest',newBest);$('final-score').textContent=solved;;$('solved').textContent=solved;$('best-streak').textContent=maxStreak;$('personal-best').textContent=newBest;$('result-copy').textContent=score>=1500?'You are officially too quick for the brief.':'A respectable showing. The clues will be waiting for your rematch.';show('results');}
-    async function share(){const text=`I scored ${score} in Decode December — A Festive Brain Sprint. Can you beat it?`;try{if(navigator.share){await navigator.share({title:'Decode December',text,url:location.href});}else{await navigator.clipboard.writeText(text+' '+location.href);$('share').textContent='Score copied!';setTimeout(()=>$('share').textContent='Share your score',1600)}}catch(e){}}
+    function end(){clearInterval(timer);timer=null;const best=Number(localStorage.getItem('decodeDecemberBest')||0);const newBest=Math.max(best,solved);localStorage.setItem('decodeDecemberBest',newBest);$('final-score').textContent=solved;;$('solved').textContent=solved;$('best-streak').textContent=maxStreak;$('personal-best').textContent=newBest;$('result-copy').textContent=score>=1500?'Pretty, Pretty, Pretty, Good.':'Well done my freind..';show('results');}
+    async function share(){const text=`I scored ${score} in Rebus Rmble — A Festive Brain Sprint. Can you beat it?`;try{if(navigator.share){await navigator.share({title:'Decode December',text,url:location.href});}else{await navigator.clipboard.writeText(text+' '+location.href);$('share').textContent='Score copied!';setTimeout(()=>$('share').textContent='Share your score',1600)}}catch(e){}}
     $('start').onclick=startGame;$('again').onclick=startGame;$('answer-form').addEventListener('submit',check);$('hint').onclick=hint;$('share').onclick=share;
   </script>
 </body>
