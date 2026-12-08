@@ -61,7 +61,7 @@
   <header class="masthead"><span>Rebus Rumble</span><span></span></header>
   <main>
     <section class="screen active" id="welcome">
-      <div class="intro-grid"><div><p class="kicker">A festive brain sprint</p><h1>Rebus<br>Rumble</h1><p class="intro-copy">Solve advertising’s most overused phrases before time runs out.</p></div><div class="stamp">60<br>Seconds<br>to solve<br>as many as you can!</div></div>
+      <div class="intro-grid"><div><p class="kicker">A festive brain sprint</p><h1>Rebus<br>Rumble</h1><p class="intro-copy">Solve advertising’s most overused phrases before time runs out.</p></div><div class="stamp">60 Seconds to solve<br>as many as <br/>you can!</div></div>
       <div class="rules"><div class="rule"><b> Step 1: Look</b><span>Read the visual clue.</span></div><div class="rule"><b>Step 2: Decode</b><span>Type the phrase it means.</span></div><div class="rule"><b>Step 3: Sprint</b><span>- Beat the clock. Brag accordingly.</span></div></div>
       <button class="button blue" id="start">Start the sprint →</button>
     </section>
@@ -87,11 +87,17 @@
       {answer:['target audience'], hint:'The audience is in the middle of a target.', visual:`<div class="target"><span class="subword">AUDIENCE</span></div>`},
       {answer:['call to action'], hint:'There is a call, then an arrow, then action.', visual:`<div class="action"><span class="visual-word">CALL</span><span class="arrow">→</span><span class="visual-word">ACTION</span></div>`},
       {answer:['out of home','out-of-home'], hint:'OUT is sitting away from HOME.', visual:`<div class="home"><span class="visual-word">OUT</span></div>`},
-      {answer:['pitch deck'], hint:'PITCH appears on a deck of cards.', visual:`<div class="cards"><div class="card">PITCH</div><div class="card">PITCH</div><div class="card">PITCH</div></div>`},
       {answer:['headline'], hint:'HEAD is above a line.', visual:`<div class="head-line"><span class="visual-word">HEAD</span><div class="line"></div></div>`},
       {answer:['tagline','tag line'], hint:'TAG is sitting on a line.', visual:`<div class="tag-line"><span class="tag">TAG</span><div class="line"></div></div>`},
 {answer:['word of mouth'], hint:'The word WORD is inside a mouth.', visual:`<div class="mouth"><svg viewBox="0 0 310 165" aria-hidden="true"><path d="M8 84 C43 32 94 18 154 55 C214 18 267 32 302 84 C267 134 214 149 154 111 C94 149 43 134 8 84Z" fill="#ff8fc8" stroke="#111" stroke-width="7" stroke-linejoin="round"/><path d="M32 84 C76 57 112 58 154 78 C198 58 235 57 278 84 C235 112 198 111 154 93 C112 111 76 112 32 84Z" fill="#111" stroke="#111" stroke-width="3"/><path d="M64 77 C94 65 121 68 154 82 C189 68 216 65 246 77 C216 88 189 89 154 79 C121 89 94 88 64 77Z" fill="#fff9ed"/></svg><span class="subword">WORD</span></div>`},
       {answer:['content is king'], hint:'CONTENT is sitting on a king.', visual:`<div class="king"><span class="subword">CONTENT</span></div>`}
+{answer:['brand love'], hint:'BRAND is inside a heart.', visual:`<div style="position:relative;font-size:210px;line-height:.7;color:var(--pink);-webkit-text-stroke:6px var(--ink);">♥<span style="position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);font:900 22px Arial,sans-serif;letter-spacing:.05em;-webkit-text-stroke:0;color:var(--ink);">BRAND</span></div>`},
+
+{answer:['big picture'], hint:'The word PICTURE is very big.', visual:`<span class="visual-word big-idea">PICTURE</span>`},
+
+{answer:['best in class'], hint:'BEST is inside CLASS.', visual:`<div style="position:relative;width:270px;height:175px;border:6px solid var(--ink);display:grid;place-items:center;background:var(--yellow);"><span class="visual-word" style="font-size:58px;">CLASS</span><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:7px 12px;border:3px solid var(--ink);background:var(--pink);font-weight:900;">BEST</span></div>`},
+
+{answer:['low hanging fruit','low-hanging fruit'], hint:'FRUIT is hanging very low.', visual:`<div style="position:relative;width:260px;height:220px;"><div style="position:absolute;left:50%;top:0;width:6px;height:152px;background:var(--ink);"></div><div style="position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:112px;height:112px;border:5px solid var(--ink);border-radius:50%;background:var(--pink);display:grid;place-items:center;font:900 16px Arial,sans-serif;">FRUIT</div></div>`}
     ];
     const $ = (id) => document.getElementById(id); let deck=[], current=0, score=0, streak=0, maxStreak=0, solved=0, seconds=60, timer=null, usedHint=false;
     function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo({top:0,behavior:'smooth'});}
