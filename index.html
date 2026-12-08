@@ -74,7 +74,7 @@
       <p class="message" id="message" aria-live="polite"></p><button class="hint" id="hint">Need a hint? (-50 points)</button>
     </section>
 
-    <section class="screen" id="results"><div class="result"><p class="kicker">Sprint complete</p><div class="score-card"><p class="kicker">You solved</p><div class="score-number" id="final-score">0000</div><p class="result-copy" id="result-copy"></p></div><div class="result-stats"><div class="result-stat">Solved<b id="solved">0</b></div><div class="result-stat">Best streak<b id="best-streak">0</b></div><div class="result-stat">Personal best<b id="personal-best">0</b></div></div><div class="result-actions"><button class="button blue" id="share">Share your score</button><button class="button white" id="again">Play again</button></div><p class="best">The Holiday Creative Advertising Rebus Challenge</p></div></section>
+    <section class="screen" id="results"><div class="result"><p class="kicker">Sprint complete</p><div class="score-card"><p class="kicker">You solved</p><div class="score-number" id="final-score">0000</div><p class="result-copy" id="result-copy"></p></div><div class="result-stats"><div class="result-stat">Solved<b id="solved">0</b></div><div class="result-stat">Best streak<b id="best-streak">0</b></div><div class="result-stat">Personal best<b id="personal-best">0</b></div></div><div class="result-actions"><button class="button blue" id="share">Share your score</button><button class="button white" id="again">Play again</button></div><p class="best">Creative Advertising Rebus Challenge</p></div></section>
   </main>
   <script>
     const puzzles = [
@@ -95,9 +95,7 @@
 
 {answer:['big picture'], hint:'The word PICTURE is very big.', visual:`<span class="visual-word big-idea">PICTURE</span>`},
 
-{answer:['best in class'], hint:'BEST is inside CLASS.', visual:`<div style="position:relative;width:270px;height:175px;border:6px solid var(--ink);display:grid;place-items:center;background:var(--yellow);"><span class="visual-word" style="font-size:58px;">CLASS</span><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:7px 12px;border:3px solid var(--ink);background:var(--pink);font-weight:900;">BEST</span></div>`},
 
-{answer:['low hanging fruit','low-hanging fruit'], hint:'FRUIT is hanging very low.', visual:`<div style="position:relative;width:260px;height:220px;"><div style="position:absolute;left:50%;top:0;width:6px;height:152px;background:var(--ink);"></div><div style="position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:112px;height:112px;border:5px solid var(--ink);border-radius:50%;background:var(--pink);display:grid;place-items:center;font:900 16px Arial,sans-serif;">FRUIT</div></div>`}
     ];
     const $ = (id) => document.getElementById(id); let deck=[], current=0, score=0, streak=0, maxStreak=0, solved=0, seconds=60, timer=null, usedHint=false;
     function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo({top:0,behavior:'smooth'});}
