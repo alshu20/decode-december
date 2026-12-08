@@ -40,7 +40,17 @@
     .action { display:flex; align-items:center; gap:12px; } .action .arrow { font-size:64px; color:var(--pink); } .home { position:relative; width:205px; height:145px; margin-left:50px; border:6px solid var(--ink); background:var(--yellow); } .home:before { content:''; position:absolute; width:135px; height:135px; left:28px; top:-73px; border-left:6px solid var(--ink); border-top:6px solid var(--ink); background:var(--yellow); transform:rotate(45deg); } .home span { position:absolute; z-index:2; left:-86px; top:45px; }
     .cards { position:relative; width:280px; height:190px; } .card { position:absolute; width:205px; height:135px; padding:15px; border:5px solid var(--ink); background:var(--paper); font:900 37px/.9 Impact,Arial,sans-serif; text-transform:uppercase; } .card:nth-child(1){left:14px;top:35px;transform:rotate(-10deg);background:var(--blue);color:#fff}.card:nth-child(2){left:35px;top:18px;transform:rotate(2deg);background:var(--yellow)}.card:nth-child(3){left:63px;top:3px;transform:rotate(10deg);background:var(--pink)}
     .head-line { position:relative; width:min(68vw,480px); height:180px; } .head-line .visual-word { position:absolute; top:10px; left:50%; transform:translateX(-50%); } .head-line .line { position:absolute; bottom:30px; left:0; } .tag-line { display:flex; flex-direction:column; align-items:center; gap:19px; } .tag { padding:8px 16px; border:4px solid var(--ink); background:var(--pink); font:900 46px Impact,Arial,sans-serif; }
-    .mouth { position:relative; width:240px; height:115px; border:6px solid var(--ink); border-radius:50%; background:var(--pink); display:grid; place-items:center; } .mouth:after { content:''; position:absolute; width:182px; height:44px; border:5px solid var(--ink); border-radius:50%; background:var(--paper); } .mouth .subword { z-index:1; font-size:22px; } .king { display:grid; place-items:center; width:170px; height:190px; border:6px solid var(--ink); background:var(--yellow); clip-path:polygon(0 100%,10% 40%,26% 65%,38% 10%,50% 63%,62% 10%,74% 65%,90% 40%,100% 100%); padding-top:75px; } .king .subword { font-size:18px; }
+   .mouth { position:relative; width:min(76vw,310px); height:165px; }
+.mouth svg { position:absolute; inset:0; width:100%; height:100%; }
+.mouth .subword {
+  position:absolute;
+  z-index:2;
+  left:50%;
+  top:51%;
+  color:#fff;
+  font-size:23px;
+  transform:translate(-50%,-50%);
+} .king { display:grid; place-items:center; width:170px; height:190px; border:6px solid var(--ink); background:var(--yellow); clip-path:polygon(0 100%,10% 40%,26% 65%,38% 10%,50% 63%,62% 10%,74% 65%,90% 40%,100% 100%); padding-top:75px; } .king .subword { font-size:18px; }
     .answer-zone { display:grid; grid-template-columns:1fr auto; gap:10px; margin-top:25px; } .answer { min-width:0; border:var(--line); background:var(--paper); padding:15px; font-weight:700; outline:none; } .answer:focus { background:#fff; box-shadow:inset 0 0 0 3px var(--pink); } .message { min-height:26px; margin:10px 0 0; font-weight:900; } .message.good { color:#147839; } .message.bad { color:#cb135b; }
     .hint { margin-top:14px; padding:0; border:0; background:transparent; border-bottom:2px solid var(--ink); font-weight:900; text-transform:uppercase; font-size:11px; letter-spacing:.08em; } .hint:hover { color:var(--pink); }
     .result { max-width:670px; margin:auto; } .score-card { position:relative; overflow:hidden; padding:clamp(23px,5vw,48px); border:var(--line); background:var(--pink); box-shadow:10px 10px 0 var(--ink); text-align:center; } .score-card:before,.score-card:after { content:'✦'; position:absolute; color:var(--yellow); font-size:100px; } .score-card:before{left:-17px;top:12px}.score-card:after{right:-17px;bottom:-12px} .score-number { margin:16px 0 0; font:900 clamp(100px,20vw,190px)/.8 Impact,Arial,sans-serif; letter-spacing:-.07em; } .result-copy { max-width:430px; margin:21px auto; font-weight:700; font-size:18px; } .result-stats { display:grid; grid-template-columns:repeat(3,1fr); border:var(--line); border-top:0; background:var(--paper); } .result-stat { padding:14px 8px; border-right:var(--line); font-weight:900; text-transform:uppercase; font-size:11px; } .result-stat:last-child{border:0}.result-stat b{display:block;margin-top:5px;font-size:25px;font-family:Impact,Arial,sans-serif}.result-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:29px}.best{margin:20px 0 0;text-align:center;font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.07em}
@@ -48,11 +58,11 @@
   </style>
 </head>
 <body>
-  <header class="masthead"><span>The Holiday Creative Advertising Dingbat Challenge</span><span></span></header>
+  <header class="masthead"><span>Rebus Rumble</span><span></span></header>
   <main>
     <section class="screen active" id="welcome">
-      <div class="intro-grid"><div><p class="kicker">A festive brain sprint</p><h1>Rebus<br>Rumble</h1><p class="intro-copy">Solve advertising’s most overused phrases before time runs out.</p></div><div class="stamp">60<br>Seconds<br>of<br>to solve<br>as many as you can!</div></div>
-      <div class="rules"><div class="rule"><b>01 / Look</b><span>Read the visual clue.</span></div><div class="rule"><b>02 / Decode</b><span>Type the phrase it means.</span></div><div class="rule"><b>03 / Sprint</b><span>- Beat the clock. Brag accordingly.</span></div></div>
+      <div class="intro-grid"><div><p class="kicker">A festive brain sprint</p><h1>Rebus<br>Rumble</h1><p class="intro-copy">Solve advertising’s most overused phrases before time runs out.</p></div><div class="stamp">60<br>Seconds<br>to solve<br>as many as you can!</div></div>
+      <div class="rules"><div class="rule"><b> Step 1: Look</b><span>Read the visual clue.</span></div><div class="rule"><b>Step 2: Decode</b><span>Type the phrase it means.</span></div><div class="rule"><b>Step 3: Sprint</b><span>- Beat the clock. Brag accordingly.</span></div></div>
       <button class="button blue" id="start">Start the sprint →</button>
     </section>
 
@@ -80,7 +90,7 @@
       {answer:['pitch deck'], hint:'PITCH appears on a deck of cards.', visual:`<div class="cards"><div class="card">PITCH</div><div class="card">PITCH</div><div class="card">PITCH</div></div>`},
       {answer:['headline'], hint:'HEAD is above a line.', visual:`<div class="head-line"><span class="visual-word">HEAD</span><div class="line"></div></div>`},
       {answer:['tagline','tag line'], hint:'TAG is sitting on a line.', visual:`<div class="tag-line"><span class="tag">TAG</span><div class="line"></div></div>`},
-      {answer:['word of mouth'], hint:'The word WORD is inside a mouth.', visual:`<div class="mouth"><span class="subword">WORD</span></div>`},
+{answer:['word of mouth'], hint:'The word WORD is inside a mouth.', visual:`<div class="mouth"><svg viewBox="0 0 310 165" aria-hidden="true"><path d="M8 84 C43 32 94 18 154 55 C214 18 267 32 302 84 C267 134 214 149 154 111 C94 149 43 134 8 84Z" fill="#ff8fc8" stroke="#111" stroke-width="7" stroke-linejoin="round"/><path d="M32 84 C76 57 112 58 154 78 C198 58 235 57 278 84 C235 112 198 111 154 93 C112 111 76 112 32 84Z" fill="#111" stroke="#111" stroke-width="3"/><path d="M64 77 C94 65 121 68 154 82 C189 68 216 65 246 77 C216 88 189 89 154 79 C121 89 94 88 64 77Z" fill="#fff9ed"/></svg><span class="subword">WORD</span></div>`},
       {answer:['content is king'], hint:'CONTENT is sitting on a king.', visual:`<div class="king"><span class="subword">CONTENT</span></div>`}
     ];
     const $ = (id) => document.getElementById(id); let deck=[], current=0, score=0, streak=0, maxStreak=0, solved=0, seconds=60, timer=null, usedHint=false;
